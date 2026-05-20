@@ -1,0 +1,43 @@
+# ResumeForge AI
+
+A polished AI-powered resume builder with ATS scoring, job-description tailoring, summary generation, bullet rewriting, and cover-letter drafting.
+
+## What is inside
+- React + Vite frontend
+- Python FastAPI backend for resume analysis
+- Vercel-ready full-stack deployment
+- Netlify-ready frontend fallback
+
+## Local development
+```bash
+npm install
+npm run dev
+```
+
+For the Python API locally:
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn api.app:app --reload --port 8000
+```
+
+Set the frontend to call the local API:
+```bash
+VITE_API_BASE_URL=http://localhost:8000 npm run dev
+```
+
+## Deploy to Vercel
+1. Push this folder to GitHub.
+2. Import the repo in Vercel.
+3. Vercel uses `package.json` for the React app and `requirements.txt` for the Python runtime.
+4. The Python runtime supports ASGI/WSGI apps and detects a top-level `app` object in Python entrypoints, including files under `api/`.
+
+## Deploy to Netlify
+- Deploy the React frontend as a static site.
+- Set `VITE_API_BASE_URL` to a Python backend hosted elsewhere.
+- `netlify.toml` is included for SPA fallback.
+
+## Notes
+- The app works even if the API is unavailable; the frontend includes a built-in fallback analysis.
+- Add a real LLM later by replacing the heuristic logic in `api/app.py`.
